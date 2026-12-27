@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #f8f6f1;
+    color: #1a211e;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f4c45;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.font-editorial {
+  font-family: "Fraunces", Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper grain overlay — very faint tactile warmth */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: radial-gradient(#1a211e 0.6px, transparent 0.6px);
+  background-size: 16px 16px;
+}
+
+/* Architectural hairline grid for hero & map accents */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 76, 69, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 76, 69, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin {
+    animation: none !important;
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 36s linear infinite;
+}
+
+/* Hide duplicate native search cancel button in WebKit/Chromium */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Clean horizontal chip scroller without chunky scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clean scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede4;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7bfb0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f4c45;
+}
+
+/* Print-friendly compliance sheet styling */
+@media print {
+  header,
+  footer,
+  .no-print,
+  .paper-grain::before {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-clean {
+    box-shadow: none !important;
+    border-color: #cbd5d0 !important;
+    break-inside: avoid;
+  }
+}
