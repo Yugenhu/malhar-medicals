@@ -610,9 +610,8 @@ CREATE POLICY "malhar_user_roles_manage_super_admin" ON public.malhar_user_roles
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin']));
 
 -- ---- Policies: malhar_store_profiles ----
-CREATE POLICY "malhar_store_public_read" ON public.malhar_store_profiles
-  FOR SELECT TO anon, authenticated
-  USING (status = 'published' OR malhar_internal.is_staff());
+CREATE POLICY "malhar_store_anon_read" ON public.malhar_store_profiles FOR SELECT TO anon USING (status = 'published');
+CREATE POLICY "malhar_store_auth_read" ON public.malhar_store_profiles FOR SELECT TO authenticated USING (status = 'published' OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_store_update_authorized" ON public.malhar_store_profiles
   FOR UPDATE TO authenticated
@@ -620,9 +619,8 @@ CREATE POLICY "malhar_store_update_authorized" ON public.malhar_store_profiles
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner', 'content_editor']));
 
 -- ---- Policies: malhar_website_settings ----
-CREATE POLICY "malhar_settings_public_read" ON public.malhar_website_settings
-  FOR SELECT TO anon, authenticated
-  USING (is_public = true OR malhar_internal.is_staff());
+CREATE POLICY "malhar_settings_anon_read" ON public.malhar_website_settings FOR SELECT TO anon USING (is_public = true);
+CREATE POLICY "malhar_settings_auth_read" ON public.malhar_website_settings FOR SELECT TO authenticated USING (is_public = true OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_settings_manage_admin" ON public.malhar_website_settings
   FOR ALL TO authenticated
@@ -630,9 +628,8 @@ CREATE POLICY "malhar_settings_manage_admin" ON public.malhar_website_settings
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner']));
 
 -- ---- Policies: malhar_pharmacists ----
-CREATE POLICY "malhar_pharmacists_public_read" ON public.malhar_pharmacists
-  FOR SELECT TO anon, authenticated
-  USING (is_public = true OR malhar_internal.is_staff());
+CREATE POLICY "malhar_pharmacists_anon_read" ON public.malhar_pharmacists FOR SELECT TO anon USING (is_public = true);
+CREATE POLICY "malhar_pharmacists_auth_read" ON public.malhar_pharmacists FOR SELECT TO authenticated USING (is_public = true OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_pharmacists_manage_compliance" ON public.malhar_pharmacists
   FOR ALL TO authenticated
@@ -640,9 +637,8 @@ CREATE POLICY "malhar_pharmacists_manage_compliance" ON public.malhar_pharmacist
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner', 'pharmacist']));
 
 -- ---- Policies: malhar_pharmacy_licences ----
-CREATE POLICY "malhar_licences_public_read" ON public.malhar_pharmacy_licences
-  FOR SELECT TO anon, authenticated
-  USING (is_public = true OR malhar_internal.is_staff());
+CREATE POLICY "malhar_licences_anon_read" ON public.malhar_pharmacy_licences FOR SELECT TO anon USING (is_public = true);
+CREATE POLICY "malhar_licences_auth_read" ON public.malhar_pharmacy_licences FOR SELECT TO authenticated USING (is_public = true OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_licences_manage_compliance" ON public.malhar_pharmacy_licences
   FOR ALL TO authenticated
@@ -668,9 +664,8 @@ CREATE POLICY "malhar_comp_docs_delete_owner" ON public.malhar_compliance_docume
   USING (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner']));
 
 -- ---- Policies: malhar_medicine_categories ----
-CREATE POLICY "malhar_categories_public_read" ON public.malhar_medicine_categories
-  FOR SELECT TO anon, authenticated
-  USING (is_active = true OR malhar_internal.is_staff());
+CREATE POLICY "malhar_categories_anon_read" ON public.malhar_medicine_categories FOR SELECT TO anon USING (is_active = true);
+CREATE POLICY "malhar_categories_auth_read" ON public.malhar_medicine_categories FOR SELECT TO authenticated USING (is_active = true OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_categories_manage_inventory" ON public.malhar_medicine_categories
   FOR ALL TO authenticated
@@ -678,9 +673,8 @@ CREATE POLICY "malhar_categories_manage_inventory" ON public.malhar_medicine_cat
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner', 'inventory_manager']));
 
 -- ---- Policies: malhar_medicines ----
-CREATE POLICY "malhar_medicines_public_read" ON public.malhar_medicines
-  FOR SELECT TO anon, authenticated
-  USING ((is_public = true AND is_archived = false) OR malhar_internal.is_staff());
+CREATE POLICY "malhar_medicines_anon_read" ON public.malhar_medicines FOR SELECT TO anon USING (is_public = true AND is_archived = false);
+CREATE POLICY "malhar_medicines_auth_read" ON public.malhar_medicines FOR SELECT TO authenticated USING ((is_public = true AND is_archived = false) OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_medicines_manage_inventory" ON public.malhar_medicines
   FOR ALL TO authenticated
@@ -727,9 +721,8 @@ CREATE POLICY "malhar_enquiries_update_staff" ON public.malhar_customer_enquirie
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner', 'pharmacist', 'inventory_manager']));
 
 -- ---- Policies: malhar_content_sections ----
-CREATE POLICY "malhar_content_public_read" ON public.malhar_content_sections
-  FOR SELECT TO anon, authenticated
-  USING (status = 'published' OR malhar_internal.is_staff());
+CREATE POLICY "malhar_content_anon_read" ON public.malhar_content_sections FOR SELECT TO anon USING (status = 'published');
+CREATE POLICY "malhar_content_auth_read" ON public.malhar_content_sections FOR SELECT TO authenticated USING (status = 'published' OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_content_manage_editors" ON public.malhar_content_sections
   FOR ALL TO authenticated
@@ -737,9 +730,8 @@ CREATE POLICY "malhar_content_manage_editors" ON public.malhar_content_sections
   WITH CHECK (malhar_internal.has_any_role(ARRAY['super_admin', 'store_owner', 'content_editor']));
 
 -- ---- Policies: malhar_media_assets ----
-CREATE POLICY "malhar_media_public_read" ON public.malhar_media_assets
-  FOR SELECT TO anon, authenticated
-  USING (is_public = true OR malhar_internal.is_staff());
+CREATE POLICY "malhar_media_anon_read" ON public.malhar_media_assets FOR SELECT TO anon USING (is_public = true);
+CREATE POLICY "malhar_media_auth_read" ON public.malhar_media_assets FOR SELECT TO authenticated USING (is_public = true OR malhar_internal.is_staff());
 
 CREATE POLICY "malhar_media_manage_staff" ON public.malhar_media_assets
   FOR ALL TO authenticated

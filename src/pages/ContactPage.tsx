@@ -115,18 +115,18 @@ export function ContactPage() {
                     {phoneE164 ? (
                       <a
                         href={`tel:${phoneE164}`}
-                        className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-deep px-5 py-3.5 text-sm font-medium text-ivory hover:bg-emerald-ink"
+                        className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-emerald-deep px-4 text-xs font-medium text-ivory hover:bg-emerald-ink sm:text-sm"
                       >
-                        <Phone className="h-4 w-4" />
+                        <Phone className="h-4 w-4 shrink-0" />
                         Call Pharmacy
                       </a>
                     ) : (
                       <button
                         type="button"
                         disabled
-                        className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-dashed border-brass-line bg-brass-soft px-5 py-3.5 text-sm font-medium text-brass-deep"
+                        className="flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap rounded-full border border-dashed border-brass-line bg-brass-soft px-4 text-xs font-medium text-brass-deep"
                       >
-                        <Phone className="h-4 w-4" />
+                        <Phone className="h-4 w-4 shrink-0" />
                         Call (Set in /admin)
                       </button>
                     )}
@@ -138,18 +138,18 @@ export function ContactPage() {
                         href={waUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-deep bg-emerald-mist px-5 py-3.5 text-sm font-medium text-emerald-ink hover:bg-emerald-deep hover:text-ivory"
+                        className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-emerald-deep bg-emerald-mist px-4 text-xs font-medium text-emerald-ink hover:bg-emerald-deep hover:text-ivory sm:text-sm"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <MessageCircle className="h-4 w-4 shrink-0" />
                         WhatsApp Desk
                       </a>
                     ) : (
                       <button
                         type="button"
                         disabled
-                        className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-dashed border-brass-line bg-paper px-5 py-3.5 text-sm font-medium text-brass-deep"
+                        className="flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap rounded-full border border-dashed border-brass-line bg-paper px-4 text-xs font-medium text-brass-deep"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <MessageCircle className="h-4 w-4 shrink-0" />
                         WhatsApp (Set in /admin)
                       </button>
                     )}

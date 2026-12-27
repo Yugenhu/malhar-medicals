@@ -19,7 +19,7 @@ export function Footer() {
   const verifiedCount =
     pharmacists.filter((p) => p.verification_status === 'verified').length +
     licences.filter((l) => l.verification_status === 'verified').length;
-  const totalCount = pharmacists.length + licences.length || 6;
+  const totalCount = pharmacists.length + licences.length;
 
   const hours = store?.business_hours?.length ? store.business_hours : storeConfig.hours.schedule;
 

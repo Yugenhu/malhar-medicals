@@ -219,7 +219,7 @@ export function StoreDataProvider({ children }: { children: ReactNode }) {
         medicines,
         content,
         lastSyncedAt,
-        isLiveBackend: isSupabaseConfigured && !error,
+        isLiveBackend: isSupabaseConfigured && !loading && !error,
         loading,
         error,
         refreshAll,

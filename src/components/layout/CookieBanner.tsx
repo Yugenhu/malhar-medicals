@@ -18,7 +18,7 @@ export function CookieBanner() {
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           role="region"
           aria-label="Cookie preferences"
-          className="no-print fixed bottom-20 left-4 right-4 z-[65] mx-auto max-w-2xl rounded-2xl border border-stone-line bg-paper p-5 shadow-elevated lg:bottom-6"
+          className="no-print fixed bottom-20 left-3 right-3 z-[65] rounded-2xl border border-stone-line bg-paper p-4 shadow-elevated sm:left-auto sm:right-5 sm:max-w-md lg:bottom-5 lg:right-5"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">

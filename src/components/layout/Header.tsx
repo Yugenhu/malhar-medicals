@@ -85,7 +85,7 @@ export function Header() {
       ) : (
         <div className="no-print border-b border-stone-line/80 bg-cream px-4 py-1.5 text-center font-mono text-[10px] tracking-wider text-charcoal-soft sm:text-[11px]">
           <span className={isLiveBackend ? 'text-emerald-deep' : 'text-brass-deep'}>
-            {isLiveBackend ? 'SUPABASE CONNECTED' : 'PREVIEW MODE'}
+            {isLiveBackend ? 'LIVE · SUPABASE' : 'OFFLINE PREVIEW'}
           </span>
           <span className="mx-2 text-stone-line">•</span>
           <span>
@@ -93,7 +93,7 @@ export function Header() {
               ? tagline
               : locale === 'hi'
                 ? 'प्लेसहोल्डर और नमूना स्टॉक विवरण सत्यापन की प्रतीक्षा में'
-                : 'Placeholder store details & illustrative stock awaiting owner verification'}
+                : 'Placeholder details & illustrative stock awaiting verification'}
           </span>
         </div>
       )}
@@ -105,26 +105,26 @@ export function Header() {
             : 'border-b border-stone-line/60 bg-ivory'
         }`}
       >
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-2 px-4 sm:h-[4.5rem] sm:gap-4 sm:px-8">
           <Link
             to="/"
-            className="group flex shrink-0 items-center gap-3 rounded-lg pr-2 transition-opacity hover:opacity-90"
+            className="group flex min-w-0 items-center gap-2.5 rounded-lg pr-1 transition-opacity hover:opacity-90 sm:gap-3 sm:pr-2"
             aria-label={`${brandName} — Home`}
           >
             {store?.logo_url ? (
               <img
                 src={store.logo_url}
                 alt={brandName}
-                className="h-9 w-9 rounded-xl border border-stone-line object-cover"
+                className="h-8 w-8 shrink-0 rounded-xl border border-stone-line object-cover sm:h-9 sm:w-9"
               />
             ) : (
-              <BrandMark className="h-9 w-9 transition-transform duration-500 group-hover:rotate-[6deg]" />
+              <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-500 group-hover:rotate-[6deg] sm:h-9 sm:w-9" />
             )}
-            <div className="leading-none">
-              <span className="block font-editorial text-lg font-medium tracking-editorial text-charcoal sm:text-[1.22rem]">
+            <div className="min-w-0 leading-none">
+              <span className="block truncate font-editorial text-base font-medium tracking-editorial text-charcoal sm:text-[1.22rem]">
                 {brandName}
               </span>
-              <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-ledger text-charcoal-muted">
+              <span className="mt-0.5 hidden truncate font-mono text-[9px] uppercase tracking-ledger text-charcoal-muted sm:block">
                 {tagline}
               </span>
             </div>
@@ -166,13 +166,13 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* EN / HI Language Switch */}
             <button
               type="button"
               onClick={toggleLocale}
               aria-label={locale === 'en' ? 'Switch language to Hindi' : 'Switch language to English'}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-stone-line bg-paper px-3 font-mono text-[11px] font-medium text-charcoal transition-colors hover:border-emerald-deep hover:text-emerald-deep"
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 font-mono text-[11px] font-medium text-charcoal transition-colors hover:border-emerald-deep hover:text-emerald-deep sm:gap-1.5 sm:px-3"
             >
               <Globe className="h-3.5 w-3.5 text-emerald-deep" />
               <span>{locale === 'en' ? 'हिन्दी' : 'EN'}</span>
