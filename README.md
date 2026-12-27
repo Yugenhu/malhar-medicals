@@ -1,36 +1,53 @@
-# Malhar Medicals — Premium Independent Pharmacy Website (Phase 1 Frontend)
+# Malhar Medicals — Full-Stack Pharmacy Platform (v2.0)
 
-A handcrafted, responsive, five-page frontend website for an independent Indian neighbourhood pharmacy built with **React + TypeScript + Tailwind CSS + Framer Motion**.
+Production-ready public pharmacy website and protected `/admin` management portal built with **React + TypeScript + Tailwind CSS + Framer Motion + GSAP + Lenis + Supabase + Cloudflare Workers Static Assets**.
 
-> **Phase 1 Scope:** Frontend only. No backend services, database, authentication, Google Sheets integration, payment gateways, or live inventory sync are included.
+## Architecture
 
-## Pages Included
+- **Public Website (`BrowserRouter` clean URLs):** `/`, `/about`, `/pharmacist`, `/stock`, `/contact`, `/privacy`, `/terms`, `/cookies`, and custom `404`.
+- **Protected Admin Portal (`/admin`):** Email/Password, 6-digit Email OTP, Password Reset, optional TOTP MFA, session management (`Sign Out All Devices`), collapsible sidebar, light/dark modes, live notifications, Recharts dashboards, batch-tracked inventory, CSV import/export, compliance & private document uploads, bilingual EN/HI CMS, Google Sheets sync adapter, and RBAC/audit logs.
+- **Backend (Supabase PostgreSQL 17 — Mumbai `ap-south-1`):** 18 normalized `malhar_*` tables isolated cleanly in `Medical Clients` (`azdcwsplabtodvxmdmwq`), `malhar_internal` authorization helpers, strict RLS on every table, column-level security on `malhar_medicines` for `anon`, `security_invoker` public view `malhar_public_medicines`, optimistic-locked `malhar_adjust_stock` RPC, consent-validated `malhar_submit_enquiry` RPC, private `malhar-compliance-docs` bucket, public `malhar-public-media` bucket, and Realtime subscriptions.
+- **Deployment:** Cloudflare Workers Static Assets (`wrangler.jsonc`) with SPA fallback routing, `observability.logs` & `observability.traces` enabled, security headers (`public/_headers`), `robots.txt`, and `sitemap.xml`.
 
-1. **Home (`/`)** — Editorial hero, subtle 3D tilt architectural plate, philosophy split, expandable hairline-ruled services index, featured illustrative medicine stock preview, compliance transparency band, and editorial footer.
-2. **About Store (`/about`)** — Founding milestones (placeholder slots), proprietor profile, asymmetric store gallery with interactive lightbox, services, and address/hours summary.
-3. **Pharmacist & Licences (`/pharmacist`)** — Transparent compliance register clearly separating `Verified` records from `Placeholder · Verify` slots (Form 20, Form 21, Form 20B/21B, State Pharmacy Council registration, qualification, pharmacist photo placeholder, GSTIN). Includes print-friendly `@media print` styling.
-4. **Medicine Stock (`/stock`)** — Searchable frontend-only catalogue with category chips, stock status & Rx/OTC filters, sorting, Grid/List toggle, slide-over detail drawer, and WhatsApp enquiry draft. All entries are explicitly labelled as **illustrative sample inventory**.
-5. **Contact (`/contact`)** — Address, IST indicative open/closed indicator, business hours, Call & WhatsApp buttons (safe until real numbers are configured), architectural map placeholder with Google Maps link, and a local enquiry message draft composer.
+## Setup & Environment
 
-## Customising Store Details
+1. Copy `.env.example` to `.env.local` and set:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` *(publishable client key only — NEVER `service_role`!)*
+2. SQL Migrations (version-controlled under `supabase/migrations/`):
+   - `001_malhar_schema.sql` — Tables, indexes, constraints, triggers, `malhar_internal` helpers, RLS.
+   - `002_malhar_storage_and_rpcs.sql` — Buckets, storage RLS, column grants, `malhar_public_medicines`, RPCs, Realtime.
+   - `003_malhar_seed_dev.sql` — Roles, placeholder store profile/licences, bilingual CMS defaults, 16 clearly marked illustrative sample medicines.
+3. First Admin Onboarding (never hardcoded!):
+   - Create/invite the owner account inside **Supabase Dashboard → Authentication → Users**.
+   - Run once in Supabase SQL Editor (replace `<USER_UUID>` and email):
+     ```sql
+     INSERT INTO public.malhar_profiles (id, email, full_name)
+     VALUES ('<USER_UUID>', '<OWNER_EMAIL>', 'Store Owner')
+     ON CONFLICT (id) DO NOTHING;
 
-Edit **one file** to personalise the entire website:
+     INSERT INTO public.malhar_user_roles (user_id, role_code)
+     VALUES ('<USER_UUID>', 'super_admin')
+     ON CONFLICT (user_id, role_code) DO NOTHING;
+     ```
+   - Sign in at `/admin`, optionally enroll TOTP MFA under **Roles, Security & Audit**, and replace placeholder store/pharmacist/licence records.
 
-```
-src/config/storeConfig.ts
-```
+## Optional Google Sheets Integration
 
-- Replace placeholder address, phone (`phoneHref`), WhatsApp (`whatsappDigits`), email, and Google Maps link.
-- Replace store/pharmacist photographs by placing images inside `public/images/` and setting `src` / `photoSrc` paths (e.g., `/images/hero-pharmacy.jpg`).
-- Enter verified drug licences, GSTIN, and pharmacist details directly from official certificates, then switch each field's `verification` flag from `'placeholder'` to `'verified'`.
-- Replace sample inventory in `src/data/medicines.ts` (or connect a live API in Phase 2).
+Deploy `supabase/functions/sync-google-sheets/index.ts` and configure **server-only** Edge Function secrets:
+- `GOOGLE_SHEETS_API_KEY`
+- `GOOGLE_SHEETS_ID`
+- `GOOGLE_SHEETS_RANGE` (e.g. `Inventory!A1:M500`)
 
-## Development & Build
+Marg ERP remains cleanly un-connected behind an adapter placeholder until an authorized export/API method is supplied.
+
+## Cloudflare Build & Rollback
 
 ```bash
 npm install
-npm run dev       # Start local dev server
-npm run typecheck # Run TypeScript check
-npm run build     # Production build in dist/
-npm run preview   # Preview production build locally
+npm run typecheck
+npm run build
+npx wrangler deploy   # reads wrangler.jsonc (SPA routing + logs + traces)
 ```
+
+For safe staged releases, push feature branches first for Cloudflare preview verification and merge to `main` only after approval. To roll back, select a previous Version ID in Cloudflare Workers → Deployments → Rollback.
