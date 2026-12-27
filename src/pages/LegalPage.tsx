@@ -8,8 +8,8 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SectionEyebrow } from '../components/ui/Reveal';
 
 export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'cookies' }) {
-  const { getSection, store } = useStoreData();
-  const { locale } = useLocale();
+  const { getSection, store, loading } = useStoreData();
+  const { locale, t } = useLocale();
   const { prefs, savePrefs } = useCookies();
   const { pushToast } = useToast();
 
@@ -28,42 +28,41 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'cookies' }) {
     fallbackTitles[kind][locale];
   const body =
     (locale === 'hi' ? section?.body_hi : section?.body_en) ||
-    'Legal copy is editable inside the /admin CMS.';
+    (loading ? t('common.loading') : '');
 
   useDocumentMeta(`${title} — ${store?.store_name ?? 'Malhar Medicals'}`, body.slice(0, 150));
 
   return (
-    <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-24">
-      <SectionEyebrow>Legal &amp; Governance</SectionEyebrow>
+    <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-20">
+      <SectionEyebrow>{t('legal.eyebrow')}</SectionEyebrow>
       <h1 className="mt-4 font-editorial text-4xl tracking-editorial text-charcoal sm:text-5xl">
         {title}
       </h1>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-charcoal-muted">
-        Updated:{' '}
-        {section?.updated_at
-          ? new Date(section.updated_at).toLocaleDateString('en-IN')
-          : 'Published Default'}
-      </p>
+      {section?.updated_at && (
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-charcoal-muted">
+          {t('legal.updated')}: {new Date(section.updated_at).toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN')}
+        </p>
+      )}
 
       <div className="mt-8 rounded-3xl border border-stone-line bg-paper p-7 shadow-card sm:p-10">
         <p className="whitespace-pre-line text-base leading-relaxed text-charcoal-soft">{body}</p>
 
         {kind === 'cookies' && (
           <div className="mt-8 space-y-4 border-t border-stone-line pt-6">
-            <div className="flex items-center justify-between rounded-2xl border border-stone-line bg-ivory p-4">
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-stone-line bg-ivory p-4">
               <div>
-                <p className="font-medium text-charcoal">Essential Storage</p>
-                <p className="text-xs text-charcoal-muted">Required for security and admin session.</p>
+                <p className="font-medium text-charcoal">{t('legal.essentialTitle')}</p>
+                <p className="text-xs text-charcoal-muted">{t('legal.essentialBody')}</p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-mist px-3 py-1 font-mono text-[10px] uppercase text-emerald-ink">
-                <ShieldCheck className="h-3 w-3" /> Always Active
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-mist px-3 py-1 font-mono text-[10px] uppercase text-emerald-ink">
+                <ShieldCheck className="h-3 w-3" /> {t('legal.alwaysActive')}
               </span>
             </div>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-stone-line bg-ivory p-4">
+            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-stone-line bg-ivory p-4">
               <div>
-                <p className="font-medium text-charcoal">Preferences (Language &amp; Theme)</p>
-                <p className="text-xs text-charcoal-muted">Remembers EN/HI selection.</p>
+                <p className="font-medium text-charcoal">{t('legal.prefTitle')}</p>
+                <p className="text-xs text-charcoal-muted">{t('legal.prefBody')}</p>
               </div>
               <input
                 type="checkbox"
@@ -73,10 +72,10 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'cookies' }) {
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-stone-line bg-ivory p-4">
+            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-stone-line bg-ivory p-4">
               <div>
-                <p className="font-medium text-charcoal">Optional Analytics</p>
-                <p className="text-xs text-charcoal-muted">Disabled by default; no third-party ad trackers.</p>
+                <p className="font-medium text-charcoal">{t('legal.analyticsTitle')}</p>
+                <p className="text-xs text-charcoal-muted">{t('legal.analyticsBody')}</p>
               </div>
               <input
                 type="checkbox"
@@ -90,11 +89,11 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'cookies' }) {
               type="button"
               onClick={() => {
                 savePrefs({ preferences: prefToggle, analytics: analyticsToggle });
-                pushToast('success', 'Cookie preferences saved');
+                pushToast('success', t('legal.savedToast'));
               }}
               className="rounded-full bg-emerald-deep px-6 py-2.5 text-sm font-medium text-ivory hover:bg-emerald-ink"
             >
-              Save Preferences
+              {t('legal.savePrefs')}
             </button>
           </div>
         )}

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { formatInr } from '../../data/medicines';
 import { useStoreData, type LivePublicMedicine } from '../../context/StoreDataContext';
+import { useLocale } from '../../context/LocaleContext';
 import { useToast } from '../../context/ToastContext';
 import { supabase } from '../../lib/supabase';
 import { StockStatusBadge } from '../ui/StatusBadge';
@@ -25,6 +26,7 @@ interface MedicineDrawerProps {
 export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
   const prefersReduced = useReducedMotion();
   const { store } = useStoreData();
+  const { t } = useLocale();
   const { pushToast } = useToast();
 
   const [showEnquiry, setShowEnquiry] = useState(false);
@@ -71,15 +73,15 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
         p_consent_given: consent,
       });
       if (error) throw error;
-      const ref = (data as { reference_code?: string })?.reference_code ?? 'SUBMITTED';
+      const ref = (data as { reference_code?: string })?.reference_code ?? 'MLR-OK';
       setSubmittedRef(ref);
-      pushToast('success', 'Enquiry sent to store desk', `Reference: ${ref}`);
+      pushToast('success', t('drawer.submittedTitle'), `Ref: ${ref}`);
       setName('');
       setPhone('');
       setNote('');
       setConsent(false);
     } catch (err) {
-      pushToast('error', 'Could not send enquiry', err instanceof Error ? err.message : 'Please try again.');
+      pushToast('error', t('common.offlineTitle'), err instanceof Error ? err.message : undefined);
     } finally {
       setSubmitting(false);
     }
@@ -114,7 +116,7 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
               <div className="flex items-start justify-between gap-4 border-b border-stone-line pb-5">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-ledger text-brass-deep">
-                    {item.is_illustrative ? 'Illustrative Sample' : 'Store Catalogue'} ·{' '}
+                    {item.is_illustrative ? t('drawer.sampleTag') : t('drawer.storeTag')} ·{' '}
                     {item.shelf_code || item.sku}
                   </span>
                   <h2
@@ -127,11 +129,19 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close medicine details"
+                  aria-label={t('common.close')}
                   className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-line bg-paper text-charcoal transition-colors hover:border-emerald-deep"
                 >
                   <X className="h-4 w-4" />
                 </button>
+              </div>
+
+              <div className="mt-5 overflow-hidden rounded-2xl border border-stone-line bg-cream">
+                <img
+                  src={item.image_url || '/images/shelving-detail.webp'}
+                  alt={item.name}
+                  className="h-40 w-full object-cover"
+                />
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -139,60 +149,58 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                 {item.prescription_required ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-deep/25 bg-emerald-mist px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-ink">
                     <FileText className="h-3 w-3" />
-                    {item.prescription_class.replace('_', ' ')} Required
+                    {item.prescription_class.replace('_', ' ')}
                   </span>
                 ) : (
                   <span className="rounded-full border border-stone-line bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-charcoal-soft">
-                    OTC Informational
+                    {t('stock.otc')}
                   </span>
                 )}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-stone-line bg-paper p-5">
+              <div className="mt-5 rounded-2xl border border-stone-line bg-paper p-5">
                 <div className="flex items-baseline justify-between">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-charcoal-muted">
-                    {item.is_illustrative ? 'Illustrative MRP' : 'Indicative Pack MRP'}
+                    {item.is_illustrative ? t('stock.sampleMrp') : t('stock.packMrp')}
                   </span>
                   <span className="font-tabular font-mono text-2xl font-medium text-charcoal">
                     {formatInr(Number(item.mrp))}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-charcoal-muted">
-                  Confirm actual batch MRP printed on the pack at the pharmacy counter.
-                </p>
+                <p className="mt-1.5 text-xs text-charcoal-muted">{t('drawer.mrpNote')}</p>
               </div>
 
-              <dl className="mt-6 divide-y divide-stone-line text-sm">
-                <div className="py-3.5">
+              <dl className="mt-5 divide-y divide-stone-line text-sm">
+                <div className="py-3">
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-charcoal-muted">
-                    Composition / Salt
+                    {t('drawer.composition')}
                   </dt>
                   <dd className="mt-1 font-medium text-charcoal">{item.salt_composition}</dd>
                 </div>
-                <div className="py-3.5">
+                <div className="py-3">
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-charcoal-muted">
-                    Brand / Manufacturer
+                    {t('drawer.brandMfr')}
                   </dt>
                   <dd className="mt-1 text-charcoal-soft">
                     {[item.brand_name, item.manufacturer].filter(Boolean).join(' · ') || '—'}
                   </dd>
                 </div>
-                <div className="flex items-start gap-2.5 py-3.5">
+                <div className="flex items-start gap-2.5 py-3">
                   <Package className="mt-0.5 h-4 w-4 shrink-0 text-emerald-deep" />
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-wider text-charcoal-muted">
-                      Pack Size &amp; Form
+                      {t('drawer.packForm')}
                     </dt>
                     <dd className="mt-0.5 text-charcoal-soft">
                       {item.pack_size} · {item.dosage_form}
                     </dd>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 py-3.5">
+                <div className="flex items-start gap-2.5 py-3">
                   <Thermometer className="mt-0.5 h-4 w-4 shrink-0 text-emerald-deep" />
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-wider text-charcoal-muted">
-                      Storage Guidance
+                      {t('drawer.storage')}
                     </dt>
                     <dd className="mt-0.5 text-charcoal-soft">{item.storage_requirements}</dd>
                   </div>
@@ -202,45 +210,40 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
               <div className="mt-5 rounded-xl border border-dashed border-brass-line bg-brass-soft/80 p-4 text-xs leading-relaxed text-brass-deep">
                 <div className="flex items-start gap-2">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <p>
-                    {item.prescription_required
-                      ? 'Informational only. Bring a valid prescription from a Registered Medical Practitioner to the store counter. Do not self-medicate.'
-                      : 'Informational listing only — no automated medical or dosage advice is provided.'}
-                  </p>
+                  <p>{item.prescription_required ? t('drawer.rxNotice') : t('drawer.otcNotice')}</p>
                 </div>
               </div>
 
-              {/* Voluntary Availability Enquiry Form */}
               {submittedRef ? (
                 <div className="mt-5 rounded-2xl border border-emerald-deep/25 bg-emerald-mist p-4 text-xs text-emerald-ink">
                   <div className="flex items-center gap-2 font-medium">
                     <CheckCircle2 className="h-4 w-4" />
-                    Enquiry logged · Ref {submittedRef}
+                    {t('drawer.submittedTitle')} · {submittedRef}
                   </div>
-                  <p className="mt-1">The store desk will review your availability request.</p>
+                  <p className="mt-1">{t('drawer.submittedBody')}</p>
                 </div>
               ) : showEnquiry && supabase ? (
                 <form onSubmit={handleEnquiry} className="mt-5 space-y-3 rounded-2xl border border-stone-line bg-paper p-4">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-deep">
-                    Ask Store Desk (No Prescription Needed Here)
+                    {t('drawer.formHeading')}
                   </p>
                   <input
                     required
                     minLength={2}
-                    placeholder="Your name *"
+                    placeholder={t('drawer.namePlaceholder')}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full rounded-xl border border-stone-line bg-ivory px-3 py-2 text-xs text-charcoal"
                   />
                   <input
-                    placeholder="Phone number (optional)"
+                    placeholder={t('drawer.phonePlaceholder')}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full rounded-xl border border-stone-line bg-ivory px-3 py-2 text-xs text-charcoal"
                   />
                   <textarea
                     rows={2}
-                    placeholder="Quantity or question (do not share medical records)"
+                    placeholder={t('drawer.notePlaceholder')}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     className="w-full rounded-xl border border-stone-line bg-ivory px-3 py-2 text-xs text-charcoal"
@@ -253,7 +256,7 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                       onChange={(e) => setConsent(e.target.checked)}
                       className="mt-0.5 rounded border-stone-line text-emerald-deep"
                     />
-                    <span>I consent to sharing this contact note solely to check medicine availability.</span>
+                    <span>{t('drawer.consent')}</span>
                   </label>
                   <button
                     type="submit"
@@ -261,7 +264,7 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                     className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-deep px-4 py-2 text-xs font-medium text-ivory hover:bg-emerald-ink disabled:opacity-60"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    {submitting ? 'Sending...' : 'Submit Availability Enquiry'}
+                    {submitting ? t('drawer.submitting') : t('drawer.submit')}
                   </button>
                 </form>
               ) : null}
@@ -276,7 +279,7 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-deep px-5 py-3 text-sm font-medium text-ivory transition-colors hover:bg-emerald-ink"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Confirm via WhatsApp
+                  {t('drawer.whatsappBtn')}
                 </a>
               )}
               {supabase && !submittedRef && (
@@ -286,7 +289,7 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                   className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-deep/25 bg-emerald-mist px-5 py-2.5 text-xs font-medium text-emerald-ink hover:bg-emerald-deep hover:text-ivory"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  {showEnquiry ? 'Hide Enquiry Form' : 'Send Availability Enquiry'}
+                  {showEnquiry ? t('drawer.hideForm') : t('drawer.enquireBtn')}
                 </button>
               )}
               {!waUrl && !supabase && (
@@ -295,7 +298,7 @@ export function MedicineDrawer({ item, onClose }: MedicineDrawerProps) {
                   onClick={onClose}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-deep px-5 py-3 text-sm font-medium text-ivory"
                 >
-                  Enquire via Contact Page
+                  {t('hero.ctaContact')}
                 </Link>
               )}
             </div>

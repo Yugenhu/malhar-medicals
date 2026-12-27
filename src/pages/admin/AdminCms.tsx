@@ -22,6 +22,7 @@ interface StoreForm {
   email_display: string;
   google_maps_url: string;
   verification_status: string;
+  is_preview_data: boolean;
 }
 
 interface CmsRow {
@@ -79,6 +80,7 @@ export function AdminCms() {
         email_display: storeForm.email_display,
         google_maps_url: storeForm.google_maps_url || null,
         verification_status: storeForm.verification_status,
+        is_preview_data: storeForm.is_preview_data,
         updated_by: user?.id ?? null,
       })
       .eq('id', 'primary');
@@ -181,6 +183,14 @@ export function AdminCms() {
               <option value="placeholder">Placeholder Details</option>
               <option value="verified">Verified Store Details</option>
             </select>
+            <label className="flex items-center gap-2 rounded-xl border border-stone-line bg-ivory px-3 py-2 dark:border-white/15 dark:bg-white/5">
+              <input
+                type="checkbox"
+                checked={storeForm.is_preview_data ?? true}
+                onChange={(e) => setStoreForm({ ...storeForm, is_preview_data: e.target.checked })}
+              />
+              <span>Preview Mode (hides from search indexing)</span>
+            </label>
           </div>
           {canEdit && (
             <button type="button" onClick={() => void saveStore()} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-deep px-5 py-2 text-xs font-medium text-ivory">

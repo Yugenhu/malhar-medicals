@@ -58,15 +58,25 @@ export function MobileActionBar() {
         </Link>
       )}
 
-      <a
-        href={mapsUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium text-charcoal-soft active:bg-cream"
-      >
-        <MapPin className="h-4 w-4 text-emerald-deep" />
-        <span>{t('mobile.directions')}</span>
-      </a>
+      {mapsUrl && !mapsUrl.endsWith('?q=India') ? (
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium text-charcoal-soft active:bg-cream"
+        >
+          <MapPin className="h-4 w-4 text-emerald-deep" />
+          <span>{t('mobile.directions')}</span>
+        </a>
+      ) : (
+        <Link
+          to="/contact"
+          className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium text-charcoal-soft active:bg-cream"
+        >
+          <MapPin className="h-4 w-4 text-emerald-deep" />
+          <span>{t('mobile.directions')}</span>
+        </Link>
+      )}
 
       <Link
         to="/stock"

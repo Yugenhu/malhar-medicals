@@ -75,7 +75,9 @@ export function AdminOverview({ onNavigate }: { onNavigate: (s: AdminSection) =>
       const expiring = batches.filter((b) => b.quantity > 0 && b.expiry_date >= todayStr && b.expiry_date <= soon);
       const expired = batches.filter((b) => b.quantity > 0 && b.expiry_date < todayStr);
       const pendingEnq = (enqRes.data ?? []).filter((e) => e.status === 'new' || e.status === 'in_progress').length;
-      const allComp = [...(phRes.data ?? []), ...(licRes.data ?? [])];
+      const allComp = [...(phRes.data ?? []), ...(licRes.data ?? [])].filter(
+        (c) => c.verification_status !== 'not_applicable'
+      );
       const verifiedComp = allComp.filter((c) => c.verification_status === 'verified').length;
 
       setStats({

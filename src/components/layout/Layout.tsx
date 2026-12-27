@@ -26,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-emerald-deep focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
       >
-        Skip to main content
+        Skip to content
       </a>
       <Header />
       <main id="main-content" className="flex-1">

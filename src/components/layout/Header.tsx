@@ -13,7 +13,7 @@ export function Header() {
   const { pathname } = useLocation();
   const prefersReduced = useReducedMotion();
   const { locale, toggleLocale, t } = useLocale();
-  const { store, getSection, isLiveBackend } = useStoreData();
+  const { store, loading, isPreviewMode, getSection } = useStoreData();
 
   const announcement = getSection('home', 'announcement');
   const showAnnouncement = Boolean(
@@ -25,13 +25,17 @@ export function Header() {
     ? locale === 'hi' && store.store_name_hi
       ? store.store_name_hi
       : store.store_name
-    : storeConfig.brand.name;
+    : locale === 'hi'
+      ? 'मल्हार मेडिकल्स'
+      : storeConfig.brand.name;
 
   const tagline = store
     ? locale === 'hi' && store.tagline_hi
       ? store.tagline_hi
       : store.tagline
-    : storeConfig.brand.tagline;
+    : locale === 'hi'
+      ? 'आपकी भरोसेमंद स्थानीय फार्मेसी'
+      : 'Your Trusted Neighbourhood Pharmacy';
 
   const navItems = [
     { to: '/', label: t('nav.home'), end: true },
@@ -75,28 +79,22 @@ export function Header() {
               : announcement?.title_en}
           </span>
           {(announcement?.body_en || announcement?.body_hi) && (
-            <span className="ml-2 text-ivory/80">
+            <span className="ml-2 text-ivory/85">
               {locale === 'hi' && announcement?.body_hi
                 ? announcement.body_hi
                 : announcement?.body_en}
             </span>
           )}
         </div>
-      ) : (
-        <div className="no-print border-b border-stone-line/80 bg-cream px-4 py-1.5 text-center font-mono text-[10px] tracking-wider text-charcoal-soft sm:text-[11px]">
-          <span className={isLiveBackend ? 'text-emerald-deep' : 'text-brass-deep'}>
-            {isLiveBackend ? 'LIVE · SUPABASE' : 'OFFLINE PREVIEW'}
+      ) : !loading && isPreviewMode ? (
+        <div className="no-print border-b border-stone-line/80 bg-cream px-4 py-1.5 text-center text-[11px] text-charcoal-soft">
+          <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-brass-deep">
+            {t('ribbon.previewLabel')}
           </span>
           <span className="mx-2 text-stone-line">•</span>
-          <span>
-            {store?.verification_status === 'verified'
-              ? tagline
-              : locale === 'hi'
-                ? 'प्लेसहोल्डर और नमूना स्टॉक विवरण सत्यापन की प्रतीक्षा में'
-                : 'Placeholder details & illustrative stock awaiting verification'}
-          </span>
+          <span>{t('ribbon.previewText')}</span>
         </div>
-      )}
+      ) : null}
 
       <header
         className={`no-print sticky top-0 z-40 transition-all duration-300 ${
@@ -109,7 +107,7 @@ export function Header() {
           <Link
             to="/"
             className="group flex min-w-0 items-center gap-2.5 rounded-lg pr-1 transition-opacity hover:opacity-90 sm:gap-3 sm:pr-2"
-            aria-label={`${brandName} — Home`}
+            aria-label={`${brandName} — ${t('nav.home')}`}
           >
             {store?.logo_url ? (
               <img
@@ -121,7 +119,7 @@ export function Header() {
               <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-500 group-hover:rotate-[6deg] sm:h-9 sm:w-9" />
             )}
             <div className="min-w-0 leading-none">
-              <span className="block truncate font-editorial text-base font-medium tracking-editorial text-charcoal sm:text-[1.22rem]">
+              <span className="block truncate font-editorial text-base font-medium tracking-editorial text-charcoal sm:text-[1.24rem]">
                 {brandName}
               </span>
               <span className="mt-0.5 hidden truncate font-mono text-[9px] uppercase tracking-ledger text-charcoal-muted sm:block">
@@ -167,7 +165,6 @@ export function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* EN / HI Language Switch */}
             <button
               type="button"
               onClick={toggleLocale}
@@ -191,7 +188,7 @@ export function Header() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-line bg-paper text-charcoal transition-colors hover:border-emerald-deep hover:text-emerald-deep xl:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -213,7 +210,7 @@ export function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.22 }}
               onClick={() => setMobileOpen(false)}
               className="absolute inset-0 bg-charcoal/45 backdrop-blur-[2px]"
             />
@@ -222,7 +219,7 @@ export function Header() {
               initial={prefersReduced ? { opacity: 0 } : { x: '100%' }}
               animate={prefersReduced ? { opacity: 1 } : { x: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { x: '100%' }}
-              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="absolute right-0 top-0 flex h-full w-full max-w-sm flex-col justify-between bg-ivory px-6 pb-8 pt-6 shadow-2xl"
             >
               <div>
@@ -234,7 +231,7 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}
-                    aria-label="Close navigation menu"
+                    aria-label={t('nav.closeMenu')}
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-line bg-paper text-charcoal"
                   >
                     <X className="h-4 w-4" />
@@ -247,7 +244,7 @@ export function Header() {
                       key={item.to}
                       initial={prefersReduced ? false : { opacity: 0, x: 16 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.05 + idx * 0.04, duration: 0.28 }}
+                      transition={{ delay: 0.05 + idx * 0.04, duration: 0.26 }}
                     >
                       <NavLink
                         to={item.to}
@@ -266,11 +263,7 @@ export function Header() {
                               </span>
                               <span className="font-editorial text-2xl">{item.label}</span>
                             </span>
-                            {isActive && (
-                              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-deep">
-                                •
-                              </span>
-                            )}
+                            {isActive && <span className="h-2 w-2 rounded-full bg-emerald-deep" />}
                           </>
                         )}
                       </NavLink>
@@ -291,10 +284,10 @@ export function Header() {
                     {t('footer.hours')}
                   </p>
                   <p className="mt-1.5 text-sm text-charcoal-soft">
-                    {(store?.business_hours?.[0]?.display) ?? storeConfig.hours.schedule[0].display}
+                    {store?.business_hours?.[0]?.display ?? '8:30 AM – 10:00 PM'}
                   </p>
                   <p className="mt-1 font-mono text-[11px] text-charcoal-muted">
-                    {store?.phone_display ?? storeConfig.contact.phoneDisplay}
+                    {store?.phone_display ?? '+91 00000 00000'}
                   </p>
                 </div>
               </div>

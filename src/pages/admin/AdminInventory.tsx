@@ -147,6 +147,8 @@ export function AdminInventory({ globalSearch }: { globalSearch: string }) {
 
   const toggleArchive = async (m: MedRow) => {
     if (!supabase || !canEdit) return;
+    const actionLabel = m.is_archived ? 'restore' : 'archive';
+    if (!window.confirm(`Are you sure you want to ${actionLabel} "${m.name}"?`)) return;
     const { error } = await supabase
       .from('malhar_medicines')
       .update({ is_archived: !m.is_archived })

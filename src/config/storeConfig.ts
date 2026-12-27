@@ -1,351 +1,213 @@
 /**
- * CENTRAL STORE CONFIGURATION
- * -------------------------------------------------------------------------
- * Edit ONLY this file to personalise the entire website with your real
- * pharmacy details, verified drug licenses, pharmacist registration,
- * contact numbers, business hours, and photographs.
- *
- * Verification Rule:
- * Keep `verification: 'placeholder'` until a field has been physically
- * verified against official documents. Change it to `'verified'` only
- * once the exact real value has been entered.
+ * CENTRAL STORE CONFIGURATION (FALLBACK & LOCAL MEDIA DEFAULTS)
+ * Real database records loaded from Supabase always take precedence.
  */
 
 export type VerificationStatus = 'verified' | 'placeholder';
-
-export interface VerifiableField {
-  label: string;
-  value: string;
-  verification: VerificationStatus;
-  hint?: string;
-  mono?: boolean;
-}
-
-export interface DrugLicenseSlot {
-  id: string;
-  formCode: string;
-  purpose: string;
-  licenseNumber: string;
-  authority: string;
-  validFrom: string;
-  validUntil: string;
-  verification: VerificationStatus;
-  note?: string;
-}
 
 export interface GalleryPlate {
   id: string;
   plateNumber: string;
   title: string;
+  title_hi: string;
   caption: string;
+  caption_hi: string;
   aspect: 'portrait' | 'landscape' | 'wide';
   variant: 'interior' | 'storefront' | 'shelving' | 'counter';
-  src?: string; // Set to '/images/your-photo.jpg' once real photography is ready
-  replaceHint: string;
+  src: string;
 }
 
 export interface BusinessDay {
   days: string;
-  open: string; // 24h HH:MM for live IST open/closed indicator
-  close: string; // 24h HH:MM
+  days_hi: string;
+  open: string;
+  close: string;
   display: string;
-  closed?: boolean;
   note?: string;
 }
 
 export const storeConfig = {
-  /** Brand Identity (Editable Template Details) */
   brand: {
     name: 'Malhar Medicals',
-    shortName: 'Malhar',
-    tagline: 'Independent Neighbourhood Pharmacy',
-    subTagline: 'Dispensing care with clarity, patience, and honest guidance.',
-    establishedLabel: 'Est. [Year Placeholder]',
-    editionNote: 'Phase 1 Frontend Preview — Replace placeholder details in src/config/storeConfig.ts',
-    verification: 'placeholder' as VerificationStatus,
+    name_hi: 'मल्हार मेडिकल्स',
+    tagline: 'Your Trusted Neighbourhood Pharmacy',
+    tagline_hi: 'आपकी भरोसेमंद स्थानीय फार्मेसी',
+    subTagline: 'Everyday prescriptions, careful storage, and honest counter guidance for families in our neighbourhood.',
+    establishedLabel: 'Est. 2018 · Illustrative Preview',
   },
 
-  /** Contact & Location */
   contact: {
-    addressLine1: '[Shop No. & Building Name — Placeholder]',
-    addressLine2: '[Street / Main Road, Near Landmark — Placeholder]',
-    locality: '[Locality / Ward — Placeholder]',
-    cityStatePin: '[City], [State] — [PIN Code]',
-    country: 'India',
-    phoneDisplay: '+91 [00000 00000]',
-    phoneHref: '', // Enter e.g. '+919876543210' when real number is ready
-    whatsappDisplay: '+91 [00000 00000]',
-    whatsappDigits: '', // Enter digits only e.g. '919876543210'
-    emailDisplay: '[store-email@yourdomain.in]',
-    emailHref: '',
-    googleMapsUrl: 'https://maps.google.com/?q=India',
-    googleMapsEmbedNote: 'Paste your verified Google Maps Place / Embed URL in storeConfig.ts.',
-    parkingNote: 'Add doorstep parking, wheelchair ramp, or nearest metro/bus stop note.',
-    verification: 'placeholder' as VerificationStatus,
+    addressLine1: 'Shop No. 12, Shree Wellness Complex',
+    addressLine2: 'Anand Nagar',
+    locality: 'Lucknow, Uttar Pradesh',
+    cityStatePin: '226000 — illustrative only',
+    phoneDisplay: '+91 00000 00000',
+    emailDisplay: 'contact@malhar-medicals.example',
   },
 
-  /** Business Hours (IST — used for indicative status badge) */
   hours: {
     timezone: 'IST (UTC+5:30)',
-    summary: 'Open Daily · [Verify exact opening & closing hours]',
-    note: 'Hours below are illustrative placeholders. Confirm festive or Sunday timings before visiting.',
-    verification: 'placeholder' as VerificationStatus,
     schedule: [
-      { days: 'Monday – Saturday', open: '08:30', close: '22:00', display: '8:30 AM – 10:00 PM' },
-      { days: 'Sunday', open: '09:30', close: '20:30', display: '9:30 AM – 8:30 PM', note: 'Confirm holiday hours' },
-      { days: 'Public Holidays', open: '10:00', close: '14:00', display: 'Limited hours (call ahead)', note: 'Placeholder' },
+      { days: 'Monday – Saturday', days_hi: 'सोमवार – शनिवार', open: '08:30', close: '22:00', display: '8:30 AM – 10:00 PM' },
+      { days: 'Sunday', days_hi: 'रविवार', open: '09:30', close: '20:30', display: '9:30 AM – 8:30 PM' },
+      { days: 'Public Holidays', days_hi: 'सार्वजनिक अवकाश', open: '10:00', close: '14:00', display: 'Limited operating hours' },
     ] as BusinessDay[],
   },
 
-  /** Proprietor Profile */
-  proprietor: {
-    name: '[Proprietor Full Name — Placeholder]',
-    role: 'Proprietor & Store Steward',
-    bio: 'Replace this note with a brief personal introduction about how the pharmacy started, its neighbourhood roots, and the standards maintained at the dispensing counter every day.',
-    photoSrc: '', // Add '/images/proprietor.jpg' when available
-    verification: 'placeholder' as VerificationStatus,
+  pharmacist: {
+    photoSrc: '/images/pharmacist-portrait.webp',
   },
 
-  /** Store Story Milestones (No fabricated years or numbers) */
   milestones: [
     {
       index: '01',
-      period: '[Founding Year]',
-      title: 'Opening the dispensing counter',
-      description: 'Document the year the store opened, the locality it first served, and the core idea behind starting an independent neighbourhood chemist.',
+      period: '2018 · Illustrative',
+      period_hi: '2018 · उदाहरणात्मक',
+      title: 'Opening the neighbourhood counter',
+      title_hi: 'स्थानीय काउंटर की शुरुआत',
+      description: 'Established as an illustrative profile of an independent chemist focused on careful dispensing and personal accountability.',
+      description_hi: 'सटीक दवा वितरण और व्यक्तिगत उत्तरदायित्व पर केंद्रित एक स्वतंत्र फार्मेसी का उदाहरणात्मक परिचय।',
     },
     {
       index: '02',
-      period: '[Milestone Year]',
-      title: 'Expanded cold-chain & chronic care support',
-      description: 'Add a factual note on refrigeration upgrades, temperature-sensitive stock handling, or regular family refill support once verified.',
+      period: '2021 · Illustrative',
+      period_hi: '2021 · उदाहरणात्मक',
+      title: 'Dedicated cold-chain refrigeration',
+      title_hi: 'समर्पित कोल्ड-चेन स्टोरेज',
+      description: 'Structured chilled storage bays for temperature-sensitive formulations such as insulins and biologicals.',
+      description_hi: 'इंसुलिन और तापमान-संवेदनशील दवाओं के लिए अलग प्रशीतित भंडारण व्यवस्था।',
     },
     {
       index: '03',
       period: 'Today',
-      title: 'Digital visibility with counter-first care',
-      description: 'Using a clear website to publish honest licence information, opening hours, and an enquiry path — while keeping prescription dispensing strictly personal.',
+      period_hi: 'आज',
+      title: 'Clear digital visibility, counter-first care',
+      title_hi: 'डिजिटल स्पष्टता और काउंटर-आधारित सेवा',
+      description: 'Publishing clear hours, searchable catalogue availability, and transparent compliance registers — while keeping dispensing strictly personal.',
+      description_hi: 'स्पष्ट समय, खोजने योग्य दवा सूची और पारदर्शी लाइसेंस जानकारी ऑनलाइन उपलब्ध है, जबकि दवा वितरण पूरी तरह काउंटर पर ही किया जाता है।',
     },
   ],
 
-  /** Services offered by the pharmacy */
   services: [
     {
       code: '§ 01',
       title: 'Prescription Dispensing',
-      summary: 'Careful verification of valid medical prescriptions, dosage labels, and batch expiry before handing over medicines.',
+      title_hi: 'प्रिस्क्रिप्शन औषधि वितरण',
+      summary: 'Careful verification of valid prescriptions, strengths, and batch expiry before handing over medicines.',
+      summary_hi: 'दवा देने से पहले वैध प्रिस्क्रिप्शन, स्ट्रेंथ और बैच एक्सपायरी की सावधानीपूर्वक जाँच।',
       detail: 'Schedule H, H1, and X medicines are dispensed strictly against a valid prescription from a Registered Medical Practitioner.',
+      detail_hi: 'शेड्यूल H, H1 और X दवाइयाँ केवल पंजीकृत चिकित्सक के वैध प्रिस्क्रिप्शन पर ही दी जाती हैं।',
     },
     {
       code: '§ 02',
       title: 'Cold-Chain Storage',
-      summary: 'Dedicated refrigerated storage for insulins, vaccines, and temperature-sensitive formulations.',
+      title_hi: 'कोल्ड-चेन स्टोरेज',
+      summary: 'Temperature-controlled medical refrigeration for insulins, vaccines, and sensitive formulations.',
+      summary_hi: 'इंसुलिन, टीकों और संवेदनशील दवाओं के लिए नियंत्रित तापमान वाला मेडिकल रेफ्रिजरेटर।',
       detail: 'Ask at the counter about insulated carrying options when transporting temperature-sensitive medicines home.',
+      detail_hi: 'तापमान-संवेदनशील दवाइयाँ घर ले जाते समय इंसुलेटेड पैकिंग के बारे में काउंटर पर पूछें।',
     },
     {
       code: '§ 03',
-      title: 'Generic & Salt-Matched Enquiries',
-      summary: 'Transparent discussion on identical salt compositions and manufacturer options when appropriate and approved.',
-      detail: 'Always consult your prescribing doctor before switching brands for narrow-therapeutic-index or chronic medications.',
+      title: 'Generic & Salt Guidance',
+      title_hi: 'जेनेरिक एवं साल्ट जानकारी',
+      summary: 'Transparent conversations on salt compositions and available options when appropriate.',
+      summary_hi: 'समान साल्ट संयोजन और उपलब्ध विकल्पों पर स्पष्ट एवं पारदर्शी जानकारी।',
+      detail: 'Always consult your prescribing doctor before switching brands for ongoing or chronic medications.',
+      detail_hi: 'नियमित दवाओं का ब्रांड बदलने से पहले हमेशा अपने चिकित्सक से परामर्श लें।',
     },
     {
       code: '§ 04',
-      title: 'Chronic Care Refill Coordination',
-      summary: 'Organised refill requests for regular monthly prescriptions so families do not run short on essentials.',
-      detail: 'Share your prescription reference on WhatsApp or in person ahead of your refill date to check stock.',
+      title: 'Chronic Refill Coordination',
+      title_hi: 'मासिक रिफिल समन्वय',
+      summary: 'Organised monthly prescription reminders so families stay prepared without rushing.',
+      summary_hi: 'मासिक प्रिस्क्रिप्शन हेतु व्यवस्थित रिफिल समन्वय ताकि आवश्यक दवाएँ समय पर उपलब्ध रहें।',
+      detail: 'Check availability ahead of your refill date using our stock catalogue or enquiry form.',
+      detail_hi: 'रिफिल तिथि से पहले स्टॉक सूची या पूछताछ फ़ॉर्म से उपलब्धता की जाँच करें।',
     },
     {
       code: '§ 05',
       title: 'OTC, First Aid & Hygiene',
-      summary: 'Everyday wound care, bandages, oral rehydration, thermometers, diagnostic strips, and seasonal essentials.',
-      detail: 'Plain-language guidance on storage, pack usage, and when to seek timely medical consultation.',
+      title_hi: 'ओटीसी, प्राथमिक चिकित्सा एवं स्वच्छता',
+      summary: 'Everyday wound care, dressings, oral rehydration, thermometers, and home health essentials.',
+      summary_hi: 'दैनिक प्राथमिक चिकित्सा, ड्रेसिंग, ओआरएस, थर्मामीटर और घरेलू स्वास्थ्य आवश्यक वस्तुएँ।',
+      detail: 'Practical storage notes and clear guidance on when to consult a qualified physician.',
+      detail_hi: 'सही भंडारण निर्देश और आवश्यकता पड़ने पर चिकित्सक से परामर्श करने का स्पष्ट मार्गदर्शन।',
     },
     {
       code: '§ 06',
-      title: 'Senior-Citizen Counter Assistance',
-      summary: 'Clear large-print timing cues written on packs and patient walkthroughs for multi-medicine prescriptions.',
-      detail: 'No rushed billing queues — designed for families who value an unhurried, respectful neighbourhood chemist.',
+      title: 'Senior-Citizen Counter Help',
+      title_hi: 'वरिष्ठ नागरिक सहायता',
+      summary: 'Unhurried assistance, clear large-print pack labels, and patient prescription walkthroughs.',
+      summary_hi: 'धैर्यपूर्वक सहायता, स्पष्ट अक्षरों में लेबलिंग और प्रिस्क्रिप्शन की सरल समझ।',
+      detail: 'Designed for families who value a calm, respectful neighbourhood pharmacy experience.',
+      detail_hi: 'उन परिवारों के लिए जो शांत और सम्मानजनक स्थानीय फार्मेसी सेवा चाहते हैं।',
     },
   ],
 
-  /** Registered Pharmacist Credentials — NEVER fabricated */
-  pharmacist: {
-    photoSrc: '', // Add '/images/pharmacist.jpg' once real portrait is approved
-    photoHint: 'Place a recent, clear photograph of the Registered Pharmacist on duty.',
-    verificationNote:
-      'No license numbers, registration IDs, or qualifications have been fabricated in this preview. Every field below is deliberately marked as a placeholder pending entry from official certificates.',
-    fields: [
-      {
-        label: 'Registered Pharmacist Name',
-        value: '[Full Legal Name as on Registration Certificate]',
-        verification: 'placeholder',
-        hint: 'Must match the State Pharmacy Council certificate exactly.',
-      },
-      {
-        label: 'Qualification',
-        value: '[e.g., D.Pharm / B.Pharm / M.Pharm — Pending Entry]',
-        verification: 'placeholder',
-        hint: 'Enter verified degree/diploma and awarding institution or university.',
-      },
-      {
-        label: 'State Pharmacy Council',
-        value: '[State Pharmacy Council Name — Pending Entry]',
-        verification: 'placeholder',
-        hint: 'Example: Maharashtra / Karnataka / Delhi / Tamil Nadu State Pharmacy Council.',
-      },
-      {
-        label: 'Council Registration Number',
-        value: '[REG-NO / PENDING VERIFICATION]',
-        verification: 'placeholder',
-        mono: true,
-        hint: 'Enter exact registration number as printed on the renewal card.',
-      },
-      {
-        label: 'Registration Validity',
-        value: '[DD MMM YYYY — DD MMM YYYY]',
-        verification: 'placeholder',
-        mono: true,
-        hint: 'Verify current renewal period before publishing.',
-      },
-      {
-        label: 'Supervising Duty Hours',
-        value: '[Shift / Duty Schedule — Pending Entry]',
-        verification: 'placeholder',
-        hint: 'Specify presence hours at the retail dispensing premises.',
-      },
-    ] as VerifiableField[],
-  },
-
-  /** Drug License Slots (Indian Retail Sale Drug Licenses — Forms 20 / 21 / 20B / 21B) */
-  drugLicenses: [
-    {
-      id: 'form-20',
-      formCode: 'Form 20',
-      purpose: 'Retail sale of drugs other than specified in Schedules C, C(1), and X',
-      licenseNumber: '[PENDING ENTRY — FORM 20 LICENSE NO.]',
-      authority: '[State Drugs Control Department / Licensing Authority]',
-      validFrom: '[DD MMM YYYY]',
-      validUntil: '[DD MMM YYYY]',
-      verification: 'placeholder',
-      note: 'Update from the original certificate issued under Drugs and Cosmetics Rules.',
-    },
-    {
-      id: 'form-21',
-      formCode: 'Form 21',
-      purpose: 'Retail sale of biological & special drugs specified in Schedules C & C(1) (excluding X)',
-      licenseNumber: '[PENDING ENTRY — FORM 21 LICENSE NO.]',
-      authority: '[State Drugs Control Department / Licensing Authority]',
-      validFrom: '[DD MMM YYYY]',
-      validUntil: '[DD MMM YYYY]',
-      verification: 'placeholder',
-      note: 'Required for biologicals, vaccines, insulins, and applicable cold-chain products.',
-    },
-    {
-      id: 'form-20b-21b',
-      formCode: 'Form 20B / 21B',
-      purpose: 'Wholesale license slot (display only if applicable to this premises)',
-      licenseNumber: '[NOT ENTERED / MARK N/A IF RETAIL ONLY]',
-      authority: '[State Drugs Control Department]',
-      validFrom: '[DD MMM YYYY]',
-      validUntil: '[DD MMM YYYY]',
-      verification: 'placeholder',
-      note: 'If the store operates strictly as a retail chemist, replace this card with "Not Applicable".',
-    },
-  ] as DrugLicenseSlot[],
-
-  /** Business & Tax Registration Fields */
-  businessCompliance: [
-    {
-      label: 'Legal Business Name',
-      value: '[Proprietorship / LLP / Firm Legal Name — Pending Entry]',
-      verification: 'placeholder',
-    },
-    {
-      label: 'GSTIN (where applicable)',
-      value: '[15-CHARACTER GSTIN — PENDING / N/A IF EXEMPT]',
-      verification: 'placeholder',
-      mono: true,
-      hint: 'Verify active GST status with your CA before displaying publicly.',
-    },
-    {
-      label: 'Shop & Establishment / Trade License',
-      value: '[Local Municipal Registration No. — Pending Entry]',
-      verification: 'placeholder',
-      mono: true,
-    },
-    {
-      label: 'Premises Category',
-      value: '[Retail Pharmacy / Chemist & Druggist — Pending Confirmation]',
-      verification: 'placeholder',
-    },
-  ] as VerifiableField[],
-
-  /** Editorial Photo Plates (Swap `src` with real photographs later) */
   gallery: [
     {
-      id: 'hero-counter',
-      plateNumber: 'PLATE 01',
-      title: 'The Dispensing Counter',
-      caption: 'Calm daylight, uncluttered teak shelving, and an organised prescription desk designed for clear conversations.',
-      aspect: 'portrait',
+      id: 'hero-interior',
+      plateNumber: '01',
+      title: 'Main Dispensing Interior',
+      title_hi: 'मुख्य डिस्पेंसिंग काउंटर',
+      caption: 'Sunlit teak shelving, marble counter surface, and calm organisation for focused prescription verification.',
+      caption_hi: 'प्राकृतिक रोशनी, व्यवस्थित टीक अलमारियाँ और स्पष्ट दवा वितरण काउंटर।',
+      aspect: 'landscape',
       variant: 'interior',
-      src: '',
-      replaceHint: 'public/images/hero-pharmacy.jpg (4:5 portrait)',
+      src: '/images/hero-interior.webp',
     },
     {
       id: 'storefront',
-      plateNumber: 'PLATE 02',
-      title: 'Street-Level Storefront',
-      caption: 'An approachable neighbourhood entrance with warm timber framing and clearly legible store hours.',
+      plateNumber: '02',
+      title: 'Neighbourhood Storefront',
+      title_hi: 'मोहल्ले का प्रवेश द्वार',
+      caption: 'An inviting street-level entrance framed in warm teak wood and deep teal trim.',
+      caption_hi: 'साफ़ और स्वागतपूर्ण सड़क-स्तरीय प्रवेश द्वार।',
       aspect: 'landscape',
       variant: 'storefront',
-      src: '',
-      replaceHint: 'public/images/storefront-exterior.jpg (16:10 landscape)',
+      src: '/images/storefront-exterior.webp',
     },
     {
       id: 'shelving',
-      plateNumber: 'PLATE 03',
+      plateNumber: '03',
       title: 'Organised Medicine Bays',
-      caption: 'Alphabetical bay layout with routine expiry checks and temperature-aware storage separation.',
+      title_hi: 'व्यवस्थित दवा अलमारियाँ',
+      caption: 'Clean alphabetical shelving separated by category, storage class, and routine expiry checks.',
+      caption_hi: 'श्रेणी, भंडारण मानक और नियमित एक्सपायरी जाँच के अनुसार व्यवस्थित शेल्फ़।',
       aspect: 'portrait',
       variant: 'shelving',
-      src: '',
-      replaceHint: 'public/images/shelving-detail.jpg (4:5 portrait)',
+      src: '/images/shelving-detail.webp',
     },
     {
       id: 'consultation',
-      plateNumber: 'PLATE 04',
-      title: 'Care & Packing Desk',
-      caption: 'Neatly packed prescriptions with clear dosage notes and respectful, unhurried handover.',
+      plateNumber: '04',
+      title: 'Counter Care & Handover',
+      title_hi: 'काउंटर पर मार्गदर्शन',
+      caption: 'Respectful, unhurried handover of neatly packed prescriptions with clear storage notes.',
+      caption_hi: 'साफ़ पैकिंग और स्पष्ट निर्देशों के साथ विनम्र काउंटर सेवा।',
       aspect: 'landscape',
       variant: 'counter',
-      src: '',
-      replaceHint: 'public/images/consultation-corner.jpg (16:10 landscape)',
+      src: '/images/consultation-care.webp',
+    },
+    {
+      id: 'cold-chain',
+      plateNumber: '05',
+      title: 'Cold-Chain Storage Unit',
+      title_hi: 'कोल्ड-चेन स्टोरेज यूनिट',
+      caption: 'Dedicated temperature-controlled refrigeration keeping biologicals and insulins properly stored.',
+      caption_hi: 'इंसुलिन और संवेदनशील दवाओं हेतु तापमान-नियंत्रित रेफ्रिजरेशन यूनिट।',
+      aspect: 'landscape',
+      variant: 'interior',
+      src: '/images/cold-chain-storage.webp',
     },
   ] as GalleryPlate[],
 };
 
-/** Helper to check whether all compliance fields remain placeholders */
-export function getComplianceSummary() {
-  const allFields = [
-    ...storeConfig.pharmacist.fields.map((f) => f.verification),
-    ...storeConfig.drugLicenses.map((l) => l.verification),
-    ...storeConfig.businessCompliance.map((f) => f.verification),
-  ];
-  const verifiedCount = allFields.filter((s) => s === 'verified').length;
-  const placeholderCount = allFields.length - verifiedCount;
-  return { total: allFields.length, verifiedCount, placeholderCount };
-}
-
-/** Build a safe WhatsApp link only when real digits are configured */
-export function buildWhatsAppUrl(message: string): string | null {
-  const digits = storeConfig.contact.whatsappDigits.replace(/\D/g, '');
-  if (!digits) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-}
-
-/** Compute indicative Open/Closed state in IST based on storeConfig.hours */
-export function getIndicativeOpenStatus(): { label: string; isOpen: boolean; timeNote: string } {
+/** Compute indicative Open/Closed state strictly in Asia/Kolkata (IST) timezone */
+export function getIndicativeOpenStatus(
+  schedule?: Array<{ days: string; open: string; close: string; display: string }>
+): { isOpen: boolean } {
   try {
     const now = new Date();
     const parts = new Intl.DateTimeFormat('en-IN', {
@@ -361,24 +223,13 @@ export function getIndicativeOpenStatus(): { label: string; isOpen: boolean; tim
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
     const totalMins = (hour === 24 ? 0 : hour) * 60 + minute;
 
+    const list = schedule?.length ? schedule : storeConfig.hours.schedule;
     const isSunday = weekday === 'Sun';
-    const rule = isSunday ? storeConfig.hours.schedule[1] : storeConfig.hours.schedule[0];
+    const rule = isSunday ? list[1] ?? list[0] : list[0];
     const [oH, oM] = rule.open.split(':').map(Number);
     const [cH, cM] = rule.close.split(':').map(Number);
-    const openMins = oH * 60 + oM;
-    const closeMins = cH * 60 + cM;
-
-    const isOpen = totalMins >= openMins && totalMins < closeMins;
-    return {
-      label: isOpen ? 'Indicatively Open (Verify Hours)' : 'Indicatively Closed (Verify Hours)',
-      isOpen,
-      timeNote: `Based on placeholder ${rule.display} IST`,
-    };
+    return { isOpen: totalMins >= oH * 60 + oM && totalMins < cH * 60 + cM };
   } catch {
-    return {
-      label: 'Confirm Hours Before Visiting',
-      isOpen: false,
-      timeNote: storeConfig.hours.timezone,
-    };
+    return { isOpen: false };
   }
 }
