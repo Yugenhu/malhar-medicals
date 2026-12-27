@@ -188,7 +188,9 @@ export function Header() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={mobileOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              aria-hidden={mobileOpen ? true : undefined}
+              tabIndex={mobileOpen ? -1 : undefined}
+              aria-label={t('nav.openMenu')}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-line bg-paper text-charcoal transition-colors hover:border-emerald-deep hover:text-emerald-deep xl:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

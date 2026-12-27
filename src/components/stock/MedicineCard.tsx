@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { formatInr } from '../../data/medicines';
 import { useLocale } from '../../context/LocaleContext';
-import type { LivePublicMedicine } from '../../context/StoreDataContext';
+import { useStoreData, type LivePublicMedicine } from '../../context/StoreDataContext';
 import { StockStatusBadge } from '../ui/StatusBadge';
 
 interface MedicineCardProps {
@@ -12,7 +12,11 @@ interface MedicineCardProps {
 }
 
 export function MedicineCard({ item, viewMode = 'grid', onSelect }: MedicineCardProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const { categories } = useStoreData();
+  const catObj = categories.find((c) => c.slug === item.category_slug);
+  const categoryLabel =
+    locale === 'hi' && catObj?.name_hi ? catObj.name_hi : item.category_name ?? '';
   const mrpLabel = item.is_illustrative ? t('stock.sampleMrp') : t('stock.packMrp');
   const thumb = item.image_url || '/images/shelving-detail.webp';
 
@@ -53,7 +57,7 @@ export function MedicineCard({ item, viewMode = 'grid', onSelect }: MedicineCard
         <div className="text-xs text-charcoal-soft sm:col-span-3">
           <span className="block font-medium">{item.brand_name || item.manufacturer}</span>
           <span className="text-charcoal-muted">
-            {item.category_name ?? ''} · {item.pack_size}
+            {categoryLabel} · {item.pack_size}
           </span>
         </div>
 
@@ -111,9 +115,9 @@ export function MedicineCard({ item, viewMode = 'grid', onSelect }: MedicineCard
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          {item.category_name && (
+          {categoryLabel && (
             <span className="rounded-full bg-cream px-2.5 py-0.5 text-[11px] font-medium text-charcoal-soft">
-              {item.category_name}
+              {categoryLabel}
             </span>
           )}
           {item.prescription_required ? (

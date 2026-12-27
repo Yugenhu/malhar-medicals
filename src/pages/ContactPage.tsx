@@ -20,7 +20,7 @@ import { MagneticWrap } from '../components/ui/MagneticButton';
 import { MapPlaceholder } from '../components/contact/MapPlaceholder';
 
 export function ContactPage() {
-  const { store, isPreviewMode } = useStoreData();
+  const { store, isPreviewMode, loading } = useStoreData();
   const { locale, t } = useLocale();
   const { pushToast } = useToast();
   const brandName = store
@@ -92,15 +92,15 @@ export function ContactPage() {
               </h1>
             </div>
             <div className="lg:col-span-4 lg:text-right">
-              {/* Never show real "Open Now" status based on fictional/preview hours */}
+              {/* Never show real "Open Now" status while loading or on fictional/preview hours */}
               <div className="inline-flex items-center gap-2 rounded-full border border-stone-line bg-paper px-4 py-2 text-xs shadow-card">
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    isPreviewMode ? 'bg-brass' : openStatus.isOpen ? 'bg-emerald-deep' : 'bg-charcoal-muted'
+                    loading || isPreviewMode ? 'bg-brass' : openStatus.isOpen ? 'bg-emerald-deep' : 'bg-charcoal-muted'
                   }`}
                 />
                 <span className="font-medium text-charcoal">
-                  {isPreviewMode
+                  {loading || isPreviewMode
                     ? t('contact.hoursPreviewPill')
                     : openStatus.isOpen
                       ? t('contact.hoursOpenPill')
